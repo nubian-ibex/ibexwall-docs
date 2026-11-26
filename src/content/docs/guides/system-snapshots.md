@@ -27,7 +27,7 @@ ibexctl snapshots on
 
 ## Which changes
 
-Changes marked with risk: those that touch the network, sign-in or the boot, and those that need a restart to be undone. The review says that a snapshot comes first. Other changes take no snapshot.
+Changes marked with risk: those that touch the network, sign-in or the boot, and those that need a restart to be undone. The review says that a snapshot comes first. Other changes take no snapshot. When a review holds several changes, those that take a snapshot are applied first, so the snapshot comes before all of them.
 
 ## What happens
 
