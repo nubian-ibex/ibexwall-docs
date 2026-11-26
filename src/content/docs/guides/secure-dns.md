@@ -7,7 +7,32 @@ sidebar:
 
 Your computer asks a DNS server to turn names into addresses, usually the one your network provides, and that server can see and change the answers. Secure DNS runs a small resolver on your computer that sends those lookups to a provider over an encrypted connection.
 
-Secure DNS works with systemd-resolved. On other setups the screen says the system cannot be checked yet and suggests nothing.
+Secure DNS works with systemd-resolved. On other setups the screen says so, and nothing can be applied.
+
+## Without systemd-resolved
+
+Some distributions, EndeavourOS among them, let NetworkManager write `/etc/resolv.conf` itself. You can move such a machine to systemd-resolved yourself; IbexWall does not do it for you. This changes how your whole system resolves names, and restarting NetworkManager drops the connection for a moment. Check first that nothing else you use manages `/etc/resolv.conf` (a VPN client, dnsmasq).
+
+```sh
+sudo cp -a /etc/resolv.conf /etc/resolv.conf.before-resolved
+sudo systemctl enable --now systemd-resolved
+sudo ln -sf /run/systemd/resolve/stub-resolv.conf /etc/resolv.conf
+sudo systemctl restart NetworkManager
+resolvectl query example.com
+```
+
+NetworkManager chooses systemd-resolved by itself when `/etc/resolv.conf` links to that file ([NetworkManager.conf, `dns`](https://networkmanager.dev/docs/api/latest/NetworkManager.conf.html)). Then use **Check again** on the Secure DNS screen.
+
+To go back:
+
+```sh
+sudo systemctl disable --now systemd-resolved
+sudo rm /etc/resolv.conf
+sudo cp -a /etc/resolv.conf.before-resolved /etc/resolv.conf
+sudo systemctl restart NetworkManager
+```
+
+Turn Secure DNS off, and undo its change in **History**, before going back.
 
 ## Turn it on
 
