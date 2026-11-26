@@ -1458,6 +1458,32 @@ Audit/history row.
 
 ```json
 {
+  "$defs": {
+    "SystemSnapshot": {
+      "additionalProperties": false,
+      "description": "The numbers of the system snapshots taken around one change.",
+      "properties": {
+        "post": {
+          "description": "Absent when the snapshot after the change failed.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "pre": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "pre"
+      ],
+      "type": "object"
+    }
+  },
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "additionalProperties": false,
   "description": "Audit/history row.",
@@ -1475,6 +1501,16 @@ Audit/history row.
       "format": "uint64",
       "minimum": 0,
       "type": "integer"
+    },
+    "system_snapshot": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SystemSnapshot"
+        },
+        {
+          "type": "null"
+        }
+      ]
     },
     "transaction": {
       "default": null,
@@ -2562,6 +2598,11 @@ A previewable, expiring plan produced by `PlanChange`.
         "$ref": "#/$defs/RiskFlag"
       },
       "type": "array"
+    },
+    "system_snapshot": {
+      "default": false,
+      "description": "A system snapshot is taken before applying (ADR-0050); if it fails,\nnothing is changed.",
+      "type": "boolean"
     }
   },
   "required": [
@@ -3411,6 +3452,16 @@ Remediation metadata for a finding.
           "minimum": 0,
           "type": "integer"
         },
+        "system_snapshot": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SystemSnapshot"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "transaction": {
           "default": null,
           "type": [
@@ -3456,6 +3507,30 @@ Remediation metadata for a finding.
         "plugin",
         "state",
         "summary_key"
+      ],
+      "type": "object"
+    },
+    "SystemSnapshot": {
+      "additionalProperties": false,
+      "description": "The numbers of the system snapshots taken around one change.",
+      "properties": {
+        "post": {
+          "description": "Absent when the snapshot after the change failed.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "pre": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "pre"
       ],
       "type": "object"
     }
@@ -3796,6 +3871,80 @@ The portable state file (ADR-0049). The digest covers the canonical
     "digest"
   ],
   "title": "StateFile",
+  "type": "object"
+}
+```
+
+</details>
+
+## SystemSnapshot
+
+The numbers of the system snapshots taken around one change.
+
+<details><summary>JSON Schema</summary>
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "The numbers of the system snapshots taken around one change.",
+  "properties": {
+    "post": {
+      "description": "Absent when the snapshot after the change failed.",
+      "format": "uint32",
+      "minimum": 0,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "pre": {
+      "format": "uint32",
+      "minimum": 0,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "pre"
+  ],
+  "title": "SystemSnapshot",
+  "type": "object"
+}
+```
+
+</details>
+
+## SystemSnapshotStatus
+
+Whether system snapshots are on, and whether they can be taken here.
+
+<details><summary>JSON Schema</summary>
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Whether system snapshots are on, and whether they can be taken here.",
+  "properties": {
+    "available": {
+      "type": "boolean"
+    },
+    "enabled": {
+      "type": "boolean"
+    },
+    "reason": {
+      "description": "Why they cannot be taken, when they cannot.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "enabled",
+    "available"
+  ],
+  "title": "SystemSnapshotStatus",
   "type": "object"
 }
 ```

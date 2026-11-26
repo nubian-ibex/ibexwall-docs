@@ -24,6 +24,7 @@ Commands:
   confirm        Confirm a pending transaction
   rollback       Roll back a transaction
   history        Recent transactions
+  snapshots      System snapshots (snapper) taken before risky changes (ADR-0050)
   export         The portable state file: export what was chosen, import it back (ADR-0049). The machine never changes on an import
   import         
   restore-point  Restore points: a marker in the log, and going back to it (ADR-0048)
@@ -237,6 +238,61 @@ Options:
 Recent transactions
 
 Usage: ibexctl history [OPTIONS]
+
+Options:
+      --json             Emit machine-readable JSON for every command
+      --no-ask-password  Never ask for a password; a change that needs one fails instead. Without it, ibexctl lets the daemon ask through the desktop session's authentication agent when stdin is a terminal
+  -h, --help             Print help
+```
+
+### `ibexctl snapshots`
+
+```text
+System snapshots (snapper) taken before risky changes (ADR-0050)
+
+Usage: ibexctl snapshots [OPTIONS] <COMMAND>
+
+Commands:
+  status  Whether they are on, and whether this machine can take them
+  on      Take one before and after every risky change
+  off     
+
+Options:
+      --json             Emit machine-readable JSON for every command
+      --no-ask-password  Never ask for a password; a change that needs one fails instead. Without it, ibexctl lets the daemon ask through the desktop session's authentication agent when stdin is a terminal
+  -h, --help             Print help
+```
+
+#### `ibexctl snapshots status`
+
+```text
+Whether they are on, and whether this machine can take them
+
+Usage: ibexctl snapshots status [OPTIONS]
+
+Options:
+      --json             Emit machine-readable JSON for every command
+      --no-ask-password  Never ask for a password; a change that needs one fails instead. Without it, ibexctl lets the daemon ask through the desktop session's authentication agent when stdin is a terminal
+  -h, --help             Print help
+```
+
+#### `ibexctl snapshots on`
+
+```text
+Take one before and after every risky change
+
+Usage: ibexctl snapshots on [OPTIONS]
+
+Options:
+      --json             Emit machine-readable JSON for every command
+      --no-ask-password  Never ask for a password; a change that needs one fails instead. Without it, ibexctl lets the daemon ask through the desktop session's authentication agent when stdin is a terminal
+  -h, --help             Print help
+```
+
+#### `ibexctl snapshots off`
+
+```text
+Usage: ibexctl snapshots off [OPTIONS]
 
 Options:
       --json             Emit machine-readable JSON for every command
