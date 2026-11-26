@@ -18,6 +18,16 @@ The socket should be active. The daemon is started by the socket the first time 
 
 If the message is "Permission needed", your account is not allowed to read this information. Ask an administrator to allow the polkit action named in the message.
 
+## The window opens blank
+
+On some graphics setups the web view that draws the window shows nothing. In VMware and VirtualBox guests with an X11 session IbexWall handles it by itself, from the release after 0.5.1. Elsewhere, or on an earlier release, start it with the WebKitGTK renderer that causes it turned off:
+
+```sh
+WEBKIT_DISABLE_DMABUF_RENDERER=1 ibexwall-desktop
+```
+
+If that helps, please report your graphics adapter. The [Tauri page on Linux graphics issues](https://v2.tauri.app/develop/debug/linux-graphics/) lists other workarounds.
+
 ## A change asks for a password, or fails without asking
 
 Turning a plugin on, changing the firewall or DNS, and undoing a change need an administrator of the computer. The app shows "Waiting for authorization" and your desktop shows its password dialog; enter your password there. If the dialog is behind another window, look for it in the taskbar.
