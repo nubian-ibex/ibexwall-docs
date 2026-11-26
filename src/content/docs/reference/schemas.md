@@ -1501,6 +1501,87 @@ Audit/history row.
 
 </details>
 
+## ImportSummary
+
+What an import would write, before it does (ADR-0049: the machine never
+
+<details><summary>JSON Schema</summary>
+
+```json
+{
+  "$defs": {
+    "PluginStateEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "enabled"
+      ],
+      "type": "object"
+    },
+    "SettingChange": {
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "type": "string"
+        },
+        "plugin": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "plugin",
+        "key"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "What an import would write, before it does (ADR-0049: the machine never\nchanges; the person then reviews and applies).",
+  "properties": {
+    "dry_run": {
+      "type": "boolean"
+    },
+    "locked": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "plugins": {
+      "items": {
+        "$ref": "#/$defs/PluginStateEntry"
+      },
+      "type": "array"
+    },
+    "settings": {
+      "items": {
+        "$ref": "#/$defs/SettingChange"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "dry_run",
+    "settings",
+    "plugins",
+    "locked"
+  ],
+  "title": "ImportSummary",
+  "type": "object"
+}
+```
+
+</details>
+
 ## Info
 
 Daemon and host information (`GetInfo`).
@@ -3463,6 +3544,75 @@ Remediation metadata for a finding.
 
 </details>
 
+## RestorePoint
+
+A named marker in the transaction log (ADR-0048).
+
+<details><summary>JSON Schema</summary>
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "A named marker in the transaction log (ADR-0048).",
+  "properties": {
+    "created_at": {
+      "format": "int64",
+      "type": "integer"
+    },
+    "name": {
+      "type": "string"
+    },
+    "tx": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "name",
+    "tx",
+    "created_at"
+  ],
+  "title": "RestorePoint",
+  "type": "object"
+}
+```
+
+</details>
+
+## RestorePointPlanEntry
+
+One transaction a restore would undo, from the dry run.
+
+<details><summary>JSON Schema</summary>
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "One transaction a restore would undo, from the dry run.",
+  "properties": {
+    "plugin": {
+      "type": "string"
+    },
+    "state": {
+      "type": "string"
+    },
+    "transaction": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "transaction",
+    "plugin",
+    "state"
+  ],
+  "title": "RestorePointPlanEntry",
+  "type": "object"
+}
+```
+
+</details>
+
 ## Reversible
 
 How easily an operation reverses.
@@ -3528,6 +3678,125 @@ Finding severity. Weights drive the posture score (spec §5.4).
   ],
   "title": "Severity",
   "type": "string"
+}
+```
+
+</details>
+
+## StateFile
+
+The portable state file (ADR-0049). The digest covers the canonical
+
+<details><summary>JSON Schema</summary>
+
+```json
+{
+  "$defs": {
+    "ExportedLayers": {
+      "additionalProperties": false,
+      "properties": {
+        "profile": {
+          "additionalProperties": true,
+          "default": {},
+          "type": "object"
+        },
+        "user": {
+          "additionalProperties": true,
+          "default": {},
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "PluginStateEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "enabled"
+      ],
+      "type": "object"
+    },
+    "RestorePointEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "created_at": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "tx": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "tx",
+        "created_at"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "The portable state file (ADR-0049). The digest covers the canonical\nform of everything else, so a truncated or hand-edited file is caught.",
+  "properties": {
+    "digest": {
+      "type": "string"
+    },
+    "effective": {
+      "additionalProperties": true,
+      "description": "Merged settings per plugin, for reading only; the import never uses\nthis section (the layers are the truth).",
+      "type": "object"
+    },
+    "exported_at": {
+      "type": "string"
+    },
+    "ibexwall": {
+      "type": "string"
+    },
+    "layers": {
+      "$ref": "#/$defs/ExportedLayers"
+    },
+    "plugins": {
+      "items": {
+        "$ref": "#/$defs/PluginStateEntry"
+      },
+      "type": "array"
+    },
+    "restore_points": {
+      "items": {
+        "$ref": "#/$defs/RestorePointEntry"
+      },
+      "type": "array"
+    },
+    "schema": {
+      "format": "uint64",
+      "minimum": 0,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "schema",
+    "ibexwall",
+    "exported_at",
+    "layers",
+    "effective",
+    "plugins",
+    "restore_points",
+    "digest"
+  ],
+  "title": "StateFile",
+  "type": "object"
 }
 ```
 

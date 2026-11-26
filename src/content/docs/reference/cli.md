@@ -15,25 +15,28 @@ IbexWall control CLI
 Usage: ibexctl [OPTIONS] <COMMAND>
 
 Commands:
-  status      Daemon and host information
-  plugins     Plugin management
-  check       Run checks (all enabled plugins, or one)
-  findings    List findings
-  plan        Simulate a change: build a previewable plan from a patch
-  apply       Apply a plan
-  confirm     Confirm a pending transaction
-  rollback    Roll back a transaction
-  history     Recent transactions
-  audit       Audit chain operations
-  events      Live events
-  apps        Applications seen by the connection monitor
-  mcp         Connect an AI assistant (MCP) to IbexWall
-  proposals   Changes an assistant proposed, waiting for a human decision
-  prompts     Connections held in Ask mode, waiting for an answer
-  firewall    The inbound firewall: what is allowed in, and changes to it
-  compliance  Compliance against a named framework
-  tui         Interactive terminal UI
-  policy      Managed-mode policy management (applies a signed bundle)
+  status         Daemon and host information
+  plugins        Plugin management
+  check          Run checks (all enabled plugins, or one)
+  findings       List findings
+  plan           Simulate a change: build a previewable plan from a patch
+  apply          Apply a plan
+  confirm        Confirm a pending transaction
+  rollback       Roll back a transaction
+  history        Recent transactions
+  export         The portable state file: export what was chosen, import it back (ADR-0049). The machine never changes on an import
+  import         
+  restore-point  Restore points: a marker in the log, and going back to it (ADR-0048)
+  audit          Audit chain operations
+  events         Live events
+  apps           Applications seen by the connection monitor
+  mcp            Connect an AI assistant (MCP) to IbexWall
+  proposals      Changes an assistant proposed, waiting for a human decision
+  prompts        Connections held in Ask mode, waiting for an answer
+  firewall       The inbound firewall: what is allowed in, and changes to it
+  compliance     Compliance against a named framework
+  tui            Interactive terminal UI
+  policy         Managed-mode policy management (applies a signed bundle)
 
 Options:
       --json             Emit machine-readable JSON for every command
@@ -237,6 +240,102 @@ Usage: ibexctl history [OPTIONS]
 
 Options:
       --json             Emit machine-readable JSON for every command
+      --no-ask-password  Never ask for a password; a change that needs one fails instead. Without it, ibexctl lets the daemon ask through the desktop session's authentication agent when stdin is a terminal
+  -h, --help             Print help
+```
+
+### `ibexctl export`
+
+```text
+The portable state file: export what was chosen, import it back (ADR-0049). The machine never changes on an import
+
+Usage: ibexctl export [OPTIONS] [FILE]
+
+Arguments:
+  [FILE]  Where to write the file (default `ibexwall-state.json`)
+
+Options:
+      --json             Emit machine-readable JSON for every command
+      --no-ask-password  Never ask for a password; a change that needs one fails instead. Without it, ibexctl lets the daemon ask through the desktop session's authentication agent when stdin is a terminal
+  -h, --help             Print help
+```
+
+### `ibexctl import`
+
+```text
+Usage: ibexctl import [OPTIONS] <FILE>
+
+Arguments:
+  <FILE>  
+
+Options:
+      --json             Emit machine-readable JSON for every command
+      --yes              Write the layers and plugin states without asking
+      --dry-run          Print what would change, write nothing
+      --no-ask-password  Never ask for a password; a change that needs one fails instead. Without it, ibexctl lets the daemon ask through the desktop session's authentication agent when stdin is a terminal
+  -h, --help             Print help
+```
+
+### `ibexctl restore-point`
+
+```text
+Restore points: a marker in the log, and going back to it (ADR-0048)
+
+Usage: ibexctl restore-point [OPTIONS] <COMMAND>
+
+Commands:
+  create  Mark the current state so going back undoes everything after it
+  list    List the restore points
+  go      Undo every change committed after a restore point, newest first
+
+Options:
+      --json             Emit machine-readable JSON for every command
+      --no-ask-password  Never ask for a password; a change that needs one fails instead. Without it, ibexctl lets the daemon ask through the desktop session's authentication agent when stdin is a terminal
+  -h, --help             Print help
+```
+
+#### `ibexctl restore-point create`
+
+```text
+Mark the current state so going back undoes everything after it
+
+Usage: ibexctl restore-point create [OPTIONS] <NAME>
+
+Arguments:
+  <NAME>  
+
+Options:
+      --json             Emit machine-readable JSON for every command
+      --no-ask-password  Never ask for a password; a change that needs one fails instead. Without it, ibexctl lets the daemon ask through the desktop session's authentication agent when stdin is a terminal
+  -h, --help             Print help
+```
+
+#### `ibexctl restore-point list`
+
+```text
+List the restore points
+
+Usage: ibexctl restore-point list [OPTIONS]
+
+Options:
+      --json             Emit machine-readable JSON for every command
+      --no-ask-password  Never ask for a password; a change that needs one fails instead. Without it, ibexctl lets the daemon ask through the desktop session's authentication agent when stdin is a terminal
+  -h, --help             Print help
+```
+
+#### `ibexctl restore-point go`
+
+```text
+Undo every change committed after a restore point, newest first
+
+Usage: ibexctl restore-point go [OPTIONS] <NAME>
+
+Arguments:
+  <NAME>  
+
+Options:
+      --json             Emit machine-readable JSON for every command
+      --yes              Undo without asking first
       --no-ask-password  Never ask for a password; a change that needs one fails instead. Without it, ibexctl lets the daemon ask through the desktop session's authentication agent when stdin is a terminal
   -h, --help             Print help
 ```
