@@ -18,14 +18,14 @@ The file holds no tokens, no key material, no history and no snapshots. An organ
 
 ## In the app
 
-Open **Settings** and find **Settings file** (from the release after 0.5.0).
+Open **Settings** and find **Settings file** (from 0.5.1).
 
 - **Save to a file** writes `ibexwall-state-DATE.json` in your home folder, readable only by you, and shows the path. It never overwrites an earlier file.
 - **Choose a file to import** shows what the file would change. Nothing is written until you choose **Import**. Your desktop may ask for an administrator password.
 
 ## On the command line
 
-Available from 0.5.0:
+Available from 0.5.0; before 0.5.1 the list shown before importing left some differences out:
 
 ```sh
 ibexctl export ibexwall-state.json
