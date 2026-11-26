@@ -6,7 +6,7 @@ sidebar:
 ---
 
 :::note
-Comes with the release after 0.5.1.
+Available from 0.6.0.
 :::
 
 IbexWall can undo its own changes, but that needs a machine that still starts. If you use [snapper](http://snapper.io/), IbexWall can ask it for a snapshot of the system before a change that carries risk, and another after it. This is off until you turn it on.

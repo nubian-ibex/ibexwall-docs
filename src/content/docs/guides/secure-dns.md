@@ -7,7 +7,7 @@ sidebar:
 
 Your computer asks a DNS server to turn names into addresses, usually the one your network provides, and that server can see and change the answers. Secure DNS runs a small resolver on your computer that sends those lookups to a provider over an encrypted connection.
 
-Secure DNS works with systemd-resolved. On other setups the screen says so, and nothing can be applied.
+Secure DNS works with systemd-resolved. On other setups nothing can be applied, and from 0.6.0 the screen says so before you choose anything.
 
 ## Without systemd-resolved
 

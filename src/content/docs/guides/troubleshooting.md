@@ -20,7 +20,7 @@ If the message is "Permission needed", your account is not allowed to read this 
 
 ## The window opens blank
 
-On some graphics setups the web view that draws the window shows nothing. In VMware and VirtualBox guests with an X11 session IbexWall handles it by itself, from the release after 0.5.1. Elsewhere, or on an earlier release, start it with the WebKitGTK renderer that causes it turned off:
+On some graphics setups the web view that draws the window shows nothing. In VMware and VirtualBox guests with an X11 session IbexWall handles it by itself, from 0.6.0. Elsewhere, or on an earlier release, start it with the WebKitGTK renderer that causes it turned off:
 
 ```sh
 WEBKIT_DISABLE_DMABUF_RENDERER=1 ibexwall-desktop
