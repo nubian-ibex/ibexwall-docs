@@ -6,12 +6,12 @@ sidebar:
 ---
 
 :::note
-Diese Schritte beschreiben die Pakete der Version 1.0. Version 1.0 ist noch nicht veröffentlicht, daher gibt es heute nichts herunterzuladen. Die Pakete werden jedem Release auf der [Releases-Seite bei GitHub](https://github.com/nubian-ibex/ibexwall/releases) angehängt. Ein Paket-Repository (COPR, PPA, OBS oder AUR) gibt es noch nicht; diese sind geplant.
+Die Pakete sind jedem Release auf der [Releases-Seite bei GitHub](https://github.com/nubian-ibex/ibexwall/releases) angehängt. Ein Paket-Repository (COPR, PPA, OBS oder AUR) gibt es noch nicht; diese sind geplant.
 :::
 
 ## Unterstützte Distributionen
 
-IbexWall wird in virtuellen Maschinen unter Fedora, Ubuntu 24.04, Ubuntu 26.04, Debian und Arch Linux getestet. Darauf basierende Distributionen wie EndeavourOS oder Omarchy auf der Arch-Seite sollten funktionieren, werden aber von Hand geprüft und nicht in der Testmatrix.
+IbexWall wird in virtuellen Maschinen unter Fedora, Ubuntu 24.04, Ubuntu 26.04, Debian und Arch Linux getestet. Siehe [Unterstützte Systeme](/de/getting-started/supported-systems/) für die von Hand geprüften Desktops, Ableger wie EndeavourOS und was nicht funktioniert.
 
 IbexWall benötigt systemd, polkit und nftables. Die Pakete hängen davon ab, daher installiert Ihr Paketmanager sie, falls sie fehlen.
 

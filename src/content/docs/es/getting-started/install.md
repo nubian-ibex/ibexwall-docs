@@ -6,12 +6,12 @@ sidebar:
 ---
 
 :::note
-Estos pasos describen los paquetes de la versión 1.0. La versión 1.0 aún no se ha publicado, así que hoy no hay nada que descargar. Los paquetes se adjuntarán a cada versión en la [página de versiones de GitHub](https://github.com/nubian-ibex/ibexwall/releases). Todavía no hay un repositorio de paquetes (COPR, PPA, OBS o AUR); están previstos.
+Los paquetes se adjuntan a cada versión en la [página de versiones de GitHub](https://github.com/nubian-ibex/ibexwall/releases). Aún no hay repositorio de paquetes (COPR, PPA, OBS o AUR); están previstos.
 :::
 
 ## Distribuciones compatibles
 
-IbexWall se prueba en máquinas virtuales con Fedora, Ubuntu 24.04, Ubuntu 26.04, Debian y Arch Linux. Las distribuciones basadas en ellas, como EndeavourOS u Omarchy en la familia de Arch, deberían funcionar, pero se comprueban a mano y no en la matriz de pruebas.
+IbexWall se prueba en máquinas virtuales con Fedora, Ubuntu 24.04, Ubuntu 26.04, Debian y Arch Linux. Vea [Sistemas compatibles](/es/getting-started/supported-systems/) para los escritorios comprobados a mano, derivadas como EndeavourOS y lo que no funciona.
 
 IbexWall necesita systemd, polkit y nftables. Los paquetes dependen de ellos, así que tu gestor de paquetes los instala si faltan.
 

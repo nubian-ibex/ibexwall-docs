@@ -123,8 +123,8 @@ Verschlüsselt DNS-Abfragen, blockiert Tracker und Malware-Domains und hindert B
 
 - **ID**: `net.dns`, **Version**: 0.1.0, **Kategorie**: network, **Arten**: Prüfung, Steuerung, **Herkunft**: official
 - **Standardmäßig an**: nein
-- **Darf lesen**: `/etc/resolv.conf`, `/etc/systemd/resolved.conf`, `/etc/systemd/resolved.conf.d`, `/usr/sbin`, `/run/systemd/resolve`, `/run/systemd/netif`, `/run/NetworkManager`, `/etc/ibexwall/dns`, `/proc/net/udp`, `/etc/passwd`, `/usr/bin`, `/etc/os-release`, `/etc/dnscrypt-proxy`, `/etc/dnscrypt-proxy.toml`, `/run/systemd/units`, `/etc/systemd/system`, `/usr/lib/systemd/system/dnscrypt-proxy.socket`
-- **Darf schreiben**: `/etc/ibexwall/dns`, `/etc/systemd/resolved.conf`, `/etc/systemd/resolved.conf.d`, `/usr/sbin`, `/usr/bin`, `/etc/firefox/policies`, `/etc/opt/chrome/policies/managed`, `/etc/chromium/policies/managed`, `/etc/chromium-browser/policies/managed`, `/etc/brave/policies/managed`, `/etc/opt/edge/policies/managed`
+- **Darf lesen**: `/etc/resolv.conf`, `/etc/systemd/resolved.conf`, `/etc/systemd/resolved.conf.d`, `/usr/sbin`, `/run/systemd/resolve`, `/run/systemd/netif`, `/run/NetworkManager`, `/etc/NetworkManager`, `/usr/lib/NetworkManager/conf.d`, `/var/lib/NetworkManager/NetworkManager-intern.conf`, `/etc/ibexwall/dns`, `/proc/net/udp`, `/etc/passwd`, `/usr/bin`, `/etc/os-release`, `/etc/dnscrypt-proxy`, `/etc/dnscrypt-proxy.toml`, `/run/systemd/units`, `/etc/systemd/system`, `/usr/lib/systemd/system/dnscrypt-proxy.socket`
+- **Darf schreiben**: `/etc/ibexwall/dns`, `/etc/systemd/resolved.conf`, `/etc/systemd/resolved.conf.d`, `/usr/sbin`, `/usr/bin`, `/etc/NetworkManager/conf.d`, `/etc/firefox/policies`, `/etc/opt/chrome/policies/managed`, `/etc/chromium/policies/managed`, `/etc/chromium-browser/policies/managed`, `/etc/brave/policies/managed`, `/etc/opt/edge/policies/managed`
 - **Darf diese Dienste verwalten**: `ibexwall-dns.service`, `systemd-resolved.service`
 - **Darf die Firewall ändern**: `net_dns` 
 - **Läuft als**: ein dynamischer Benutzer, **Fähigkeiten**: keine, **Netzwerkzugriff des Plugins**: nein
