@@ -7,36 +7,24 @@ sidebar:
 
 Your computer asks a DNS server to turn names into addresses, usually the one your network provides, and that server can see and change the answers. Secure DNS runs a small resolver on your computer that sends those lookups to a provider over an encrypted connection.
 
-Secure DNS works with systemd-resolved. On other setups nothing can be applied, and from 0.6.0 the screen says so before you choose anything.
+Secure DNS works with systemd-resolved and, from 0.7.0, with NetworkManager writing `/etc/resolv.conf` on its own. On other setups nothing can be applied, and the screen says so before you choose anything.
 
 :::caution
-Once Secure DNS is applied, do not remove or disable systemd-resolved. Undo the Secure DNS changes in **History** first. Otherwise the block on unencrypted DNS stays and no name resolves.
+While Secure DNS is applied, do not change how the computer handles DNS: for example, do not remove or disable systemd-resolved, or replace `/etc/resolv.conf`. Undo the Secure DNS changes in **History** first. Otherwise the block on unencrypted DNS stays and no name may resolve. From 0.7.0 the screen says so and takes you to History.
 :::
 
-## Without systemd-resolved
+## With NetworkManager and no systemd-resolved
 
-Some distributions, EndeavourOS among them, let NetworkManager write `/etc/resolv.conf` itself. You can move such a machine to systemd-resolved yourself; IbexWall does not do it for you. This changes how your whole system resolves names, and restarting NetworkManager drops the connection for a moment. Check first that nothing else you use manages `/etc/resolv.conf` (a VPN client, dnsmasq).
+Some distributions, EndeavourOS among them, let NetworkManager write `/etc/resolv.conf` itself. IbexWall then adds one file of its own, `/etc/NetworkManager/conf.d/50-ibexwall-dns.conf`, with a [global DNS setting](https://networkmanager.dev/docs/api/latest/NetworkManager.conf.html) that points the whole system at the local resolver, and asks NetworkManager to read it again. Undoing the change, the failsafe and removing IbexWall delete the file and restore the previous behaviour.
 
-```sh
-sudo cp -a /etc/resolv.conf /etc/resolv.conf.before-resolved
-sudo systemctl enable --now systemd-resolved
-sudo ln -sf /run/systemd/resolve/stub-resolv.conf /etc/resolv.conf
-sudo systemctl restart NetworkManager
-resolvectl query example.com
-```
+While Secure DNS is on there, the DNS servers and the search domains that your networks and VPNs offer are not used. For internal names, add a split DNS route under [Own servers](#your-own-dns-servers-and-companies) and write the names in full.
 
-NetworkManager chooses systemd-resolved by itself when `/etc/resolv.conf` links to that file ([NetworkManager.conf, `dns`](https://networkmanager.dev/docs/api/latest/NetworkManager.conf.html)). Then use **Check again** on the Secure DNS screen.
+IbexWall refuses, and says why, when the file would have no effect or would fight another setting:
 
-To go back:
-
-```sh
-sudo systemctl disable --now systemd-resolved
-sudo rm /etc/resolv.conf
-sudo cp -a /etc/resolv.conf.before-resolved /etc/resolv.conf
-sudo systemctl restart NetworkManager
-```
-
-**Before going back**, undo every Secure DNS change in **History**, newest first. Switching the plugin off is not enough.
+- `/etc/resolv.conf` is not written by NetworkManager (a file you maintain, or a link to something else);
+- `dns=` is set to anything other than `default`, `dnsmasq` included;
+- `rc-manager=` hands `/etc/resolv.conf` to another tool or leaves it unmanaged;
+- another global DNS setting already exists.
 
 ## Turn it on
 
@@ -87,10 +75,10 @@ If your lookups already leave the computer encrypted through dnscrypt-proxy, Ibe
 
 ## Check that it works
 
-The screen shows counters since the resolver started: domains blocked by the list, attempts to reach other DoH servers, lookups forwarded encrypted and upstream failures. It records counts only, never which domains you look up. `resolvectl status` shows which server your system uses.
+The screen shows counters since the resolver started: domains blocked by the list, attempts to reach other DoH servers, lookups forwarded encrypted and upstream failures. It records counts only, never which domains you look up. `resolvectl status` shows which server your system uses; with NetworkManager alone, `/etc/resolv.conf` lists `127.0.0.153`.
 
 If the resolver dies, it restarts. After three failures in 60 seconds, a failsafe removes the enforcement and restores the system resolver, so you keep name resolution. A change that is not confirmed in time is also undone.
 
 ## Turn it off
 
-Undo the change that turned it on from [History](/concepts/plans-and-rollback/). That removes the resolver's drop-ins and restores the system resolver. The switch at the top of the screen turns the Secure DNS plugin itself on or off; undo the change first, so that the system is put back before the plugin stops.
+Undo the change that turned it on from [History](/concepts/plans-and-rollback/). That removes the files IbexWall added and restores the system resolver. The switch at the top of the screen turns the Secure DNS plugin itself on or off; undo the change first, so that the system is put back before the plugin stops.

@@ -20,14 +20,14 @@ If the message is "Permission needed", your account is not allowed to read this 
 
 ## No names resolve after the DNS setup changed
 
-If systemd-resolved was removed or disabled while Secure DNS was applied, the block on unencrypted DNS stays and nothing answers. Undo the Secure DNS changes, newest first, in **History** or on the command line:
+If the computer stopped using the DNS setup Secure DNS was applied to (systemd-resolved removed or disabled, `/etc/resolv.conf` replaced), the block on unencrypted DNS stays and nothing may answer. Undo the Secure DNS changes, newest first, in **History** or on the command line:
 
 ```sh
 ibexctl history
 sudo ibexctl rollback TRANSACTION_ID
 ```
 
-The screen may still show the last result from before the change until you press **Check now**. Undoing can turn systemd-resolved back on, because that was its state when the change was applied.
+From 0.7.0 the Secure DNS screen reports this state, including right after a restart. On earlier releases it may show the last result from before the change until you press **Check now**. Undoing can turn systemd-resolved back on, because that was its state when the change was applied.
 
 ## The window opens blank
 
