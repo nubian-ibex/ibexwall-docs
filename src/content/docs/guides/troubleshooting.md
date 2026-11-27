@@ -18,6 +18,17 @@ The socket should be active. The daemon is started by the socket the first time 
 
 If the message is "Permission needed", your account is not allowed to read this information. Ask an administrator to allow the polkit action named in the message.
 
+## No names resolve after the DNS setup changed
+
+If systemd-resolved was removed or disabled while Secure DNS was applied, the block on unencrypted DNS stays and nothing answers. Undo the Secure DNS changes, newest first, in **History** or on the command line:
+
+```sh
+ibexctl history
+sudo ibexctl rollback TRANSACTION_ID
+```
+
+The screen may still show the last result from before the change until you press **Check now**. Undoing can turn systemd-resolved back on, because that was its state when the change was applied.
+
 ## The window opens blank
 
 On some graphics setups the web view that draws the window shows nothing. In VMware and VirtualBox guests with an X11 session IbexWall handles it by itself, from 0.6.0. Elsewhere, or on an earlier release, start it with the WebKitGTK renderer that causes it turned off:

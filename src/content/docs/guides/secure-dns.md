@@ -9,6 +9,10 @@ Your computer asks a DNS server to turn names into addresses, usually the one yo
 
 Secure DNS works with systemd-resolved. On other setups nothing can be applied, and from 0.6.0 the screen says so before you choose anything.
 
+:::caution
+Once Secure DNS is applied, do not remove or disable systemd-resolved. Undo the Secure DNS changes in **History** first. Otherwise the block on unencrypted DNS stays and no name resolves.
+:::
+
 ## Without systemd-resolved
 
 Some distributions, EndeavourOS among them, let NetworkManager write `/etc/resolv.conf` itself. You can move such a machine to systemd-resolved yourself; IbexWall does not do it for you. This changes how your whole system resolves names, and restarting NetworkManager drops the connection for a moment. Check first that nothing else you use manages `/etc/resolv.conf` (a VPN client, dnsmasq).
@@ -32,7 +36,7 @@ sudo cp -a /etc/resolv.conf.before-resolved /etc/resolv.conf
 sudo systemctl restart NetworkManager
 ```
 
-Turn Secure DNS off, and undo its change in **History**, before going back.
+**Before going back**, undo every Secure DNS change in **History**, newest first. Switching the plugin off is not enough.
 
 ## Turn it on
 
