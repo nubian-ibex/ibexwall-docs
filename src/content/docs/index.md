@@ -40,6 +40,9 @@ IbexWall runs on Fedora, Ubuntu 24.04 and 26.04, Debian and Arch Linux. Each has
 - [Secure DNS](/guides/secure-dns/): encrypted lookups, blocking and split DNS.
 - [Connect an AI](/guides/connect-an-ai/): let an assistant read your status and suggest changes.
 - [The command line](/guides/command-line/): `ibexctl` by task.
+- [Compliance](/guides/compliance/): check your settings against baselines.
+- [The settings file](/guides/settings-file/): save your settings to a file and import one.
+- [System snapshots](/guides/system-snapshots/): what snapper takes around risky changes.
 - [Troubleshooting](/guides/troubleshooting/): when something does not work.
 - [Uninstall](/guides/uninstall/): what is undone and what stays.
 

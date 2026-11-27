@@ -85,7 +85,7 @@ ibexctl proposals approve ID
 ibexctl proposals reject ID
 ```
 
-`mcp config` takes `claude-code`, `opencode` or `vscode`. See [Connect an AI](/guides/connect-an-ai/).
+`mcp config` takes `claude-code`, `opencode`, `vscode`, `cursor` or `gemini-cli`. See [Connect an AI](/guides/connect-an-ai/).
 
 ## Exit codes
 

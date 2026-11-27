@@ -45,7 +45,7 @@ When you open the screen, IbexWall ticks the recommended settings that are still
 ## Apply in one plan
 
 1. Tick the settings you want.
-2. Press **Review the change**. IbexWall builds one plan for all of them. A line reminds you how many of your choices can affect programs you use.
+2. Press **Review and apply**. IbexWall builds one plan for all of them. A line reminds you how many of your choices can affect programs you use.
 3. Read the preview and the "What this can affect" notes.
 4. Press **Apply**, with the number of settings on the button, and approve with your password.
 5. If a change needs confirmation, press **Keep the changes**. Otherwise it is undone after the countdown.

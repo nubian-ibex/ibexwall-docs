@@ -2,7 +2,7 @@
 title: "Compliance"
 description: "Report which technical controls of a framework this machine meets, which it does not, and which need a person."
 sidebar:
-  order: 2
+  order: 10
 ---
 
 The **Compliance** screen answers one question per framework: which of its technical controls does this machine meet right now, which does it not, and which can software not decide.

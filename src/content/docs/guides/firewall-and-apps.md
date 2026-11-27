@@ -11,7 +11,7 @@ IbexWall has two separate controls. **Firewall** decides which connections from 
 
 The Firewall screen works through the firewall your system already uses. If firewalld or ufw is running, IbexWall asks it to make the change, so the rule shows up in that tool too. The screen says "Managed by firewalld" or "Managed by ufw". With neither present, it can offer its own protection in `table inet ibexwall`.
 
-The firewall controls are off at first. The screen says "The firewall controls are off" and a button turns them on. Reading the current state works either way.
+Reading the current state works with or without a firewall: the screen shows it either way.
 
 ### The firewall your system installed is off
 
@@ -23,7 +23,7 @@ Turning a firewall on keeps every TCP service that listens on a non-loopback add
 
 ### Basic protection
 
-If nothing is filtering incoming connections, the screen shows "The firewall is off" and offers **Turn on basic protection**. It refuses connections from other computers, except:
+If nothing is filtering incoming connections, the screen shows "The firewall is off" and offers basic protection It refuses connections from other computers, except:
 
 - connections you started,
 - local traffic,
